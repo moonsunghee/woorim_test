@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <style>
+    body { margin:0; background:#f4f2ee; }
+    * { box-sizing:border-box; }
+    a { color:#c97a2e; text-decoration:none; }
+    a:hover { color:#a8611f; text-decoration:underline; }
+  </style>
+</helmet>
+<div style="width:0;height:0;overflow:hidden;position:absolute;">
+  <x-import component-from-global-scope="image-slot" from="./image-slot.js" hint-size="0,0"></x-import>
+</div>
+
+<div style="font-family:'Pretendard',-apple-system,'Noto Sans KR',sans-serif;color:#16233d;background:#f4f2ee;min-height:100vh;">
+
+  <!-- ================= HEADER / NAV ================= -->
+  <header style="position:sticky;top:0;z-index:50;background:#ffffff;border-bottom:1px solid rgba(22,35,61,0.08);">
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:84px;">
+      <div style="display:flex;align-items:center;gap:14px;cursor:pointer" onClick="{{ goHome }}">
+        <div style="width:44px;height:44px;border-radius:10px;background:#16233d;display:flex;align-items:center;justify-content:center;flex:none;">
+          <span style="color:#fff;font-weight:800;font-size:18px;letter-spacing:0.5px;">W</span>
+        </div>
+        <div style="display:flex;flex-direction:column;line-height:1.1;">
+          <span style="font-size:20px;font-weight:800;letter-spacing:-0.02em;color:#16233d;">WOORIM</span>
+          <span style="font-size:11px;font-weight:600;color:#8a95a6;letter-spacing:0.08em;">PVC MANUFACTURING</span>
+        </div>
+      </div>
+
+      <nav style="display:flex;align-items:center;gap:36px;" data-screen-label="nav">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+          <span
+            onClick="{{ item.onClick }}"
+            style="font-size:15.5px;font-weight:600;color:#16233d;cursor:pointer;padding:8px 0;position:relative;white-space:nowrap;"
+            style-hover="color:#c97a2e"
+          >{{ item.label }}</span>
+        </sc-for>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:14px;font-weight:600;color:#b7bfc9;cursor:not-allowed;padding:10px 16px;white-space:nowrap;">로그인</span>
+        <span style="font-size:14px;font-weight:700;color:#fff;background:#16233d;padding:11px 20px;border-radius:8px;cursor:pointer;white-space:nowrap;" style-hover="background:#0d1830">견적 문의</span>
+      </div>
+    </div>
+
+    <!-- active tab underline row -->
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px;display:flex;gap:36px;height:0;position:relative;top:-1px;">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+        <div style="width:64px;height:2px;background:{{ item.underline }};"></div>
+      </sc-for>
+    </div>
+  </header>
+
+  <!-- ================= HOME PAGE ================= -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main data-screen-label="home-page">
+
+    <!-- HERO -->
+    <section style="position:relative;height:640px;overflow:hidden;background:#16233d;">
+      <div style="position:absolute;inset:0;">
+        <image-slot id="hero-banner" shape="rect" placeholder="메인 비주얼 배너 이미지" style="width:100%;height:100%;"></image-slot>
+      </div>
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(16,25,45,0.92) 0%, rgba(16,25,45,0.75) 45%, rgba(16,25,45,0.35) 100%);pointer-events:none;"></div>
+      <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 40px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px;pointer-events:none;">
+        <span style="pointer-events:auto;align-self:flex-start;font-size:13px;font-weight:700;letter-spacing:0.12em;color:#e8a765;background:rgba(232,167,101,0.14);border:1px solid rgba(232,167,101,0.4);padding:7px 14px;border-radius:100px;">PVC 제조 전문기업</span>
+        <h1 style="pointer-events:auto;margin:0;font-size:56px;font-weight:800;line-height:1.22;letter-spacing:-0.02em;color:#ffffff;max-width:640px;">정밀한 기술이<br>만드는 신뢰, WOORIM</h1>
+        <p style="pointer-events:auto;margin:0;font-size:18px;line-height:1.6;color:#c9d2df;max-width:520px;">엄격한 품질관리와 생산 역량을 바탕으로<br>고객사의 성공적인 사업 파트너가 되겠습니다.</p>
+        <div style="pointer-events:auto;display:flex;gap:12px;margin-top:8px;">
+          <span onClick="{{ goCompany }}" style="font-size:15px;font-weight:700;color:#16233d;background:#ffffff;padding:15px 26px;border-radius:9px;cursor:pointer;" style-hover="background:#e8ecf1">회사소개 보기</span>
+          <span style="font-size:15px;font-weight:700;color:#ffffff;background:#c97a2e;padding:15px 26px;border-radius:9px;cursor:pointer;" style-hover="background:#b06821">빠른 견적 문의 →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 회사소개 요약 -->
+    <section style="max-width:1280px;margin:0 auto;padding:96px 40px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;">
+      <div>
+        <image-slot id="about-summary-photo" shape="rounded" radius="16" placeholder="공장/생산 현장 사진" style="width:100%;height:380px;"></image-slot>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px;">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#c97a2e;">ABOUT WOORIM</span>
+        <h2 style="margin:0;font-size:34px;font-weight:800;letter-spacing:-0.02em;color:#16233d;line-height:1.3;">30년 이상 축적된 기술력으로<br>PVC 산업을 선도합니다</h2>
+        <p style="margin:0;font-size:16.5px;line-height:1.8;color:#5a6577;">우림은 엄선된 원자재와 정밀한 생산 공정을 바탕으로 다양한 산업 분야에 최적화된 PVC 제품을 공급하고 있습니다. 지속적인 설비 투자와 품질 인증을 통해 거래처와의 신뢰를 쌓아왔습니다.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px;padding-top:24px;border-top:1px solid rgba(22,35,61,0.1);">
+          <div><div style="font-size:28px;font-weight:800;color:#16233d;">30<span style="font-size:16px;">년+</span></div><div style="font-size:13px;color:#8a95a6;margin-top:4px;">업력</div></div>
+          <div><div style="font-size:28px;font-weight:800;color:#16233d;">200<span style="font-size:16px;">+</span></div><div style="font-size:13px;color:#8a95a6;margin-top:4px;">거래처</div></div>
+          <div><div style="font-size:28px;font-weight:800;color:#16233d;">ISO<span style="font-size:16px;"> 인증</span></div><div style="font-size:13px;color:#8a95a6;margin-top:4px;">품질 인증</div></div>
+        </div>
+        <span onClick="{{ goCompany }}" style="margin-top:6px;font-size:14.5px;font-weight:700;color:#16233d;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">자세히 보기 →</span>
+      </div>
+    </section>
+
+    <!-- 주요 제품 하이라이트 -->
+    <section style="background:#ffffff;padding:96px 0;border-top:1px solid rgba(22,35,61,0.06);border-bottom:1px solid rgba(22,35,61,0.06);">
+      <div style="max-width:1280px;margin:0 auto;padding:0 40px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;">
+          <div>
+            <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#c97a2e;">PRODUCTS</span>
+            <h2 style="margin:8px 0 0;font-size:32px;font-weight:800;letter-spacing:-0.02em;color:#16233d;">대표 제품 라인업</h2>
+          </div>
+          <span style="font-size:14px;font-weight:600;color:#b7bfc9;cursor:not-allowed;">제품소개 준비중</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+          <sc-for list="{{ productHighlights }}" as="p" hint-placeholder-count="4">
+            <div style="border:1px solid rgba(22,35,61,0.08);border-radius:14px;overflow:hidden;background:#fff;">
+              <image-slot id="{{ p.slotId }}" shape="rect" placeholder="제품 이미지" style="width:100%;height:180px;"></image-slot>
+              <div style="padding:20px;">
+                <span style="font-size:12px;font-weight:700;color:#c97a2e;">{{ p.tag }}</span>
+                <h3 style="margin:8px 0 6px;font-size:17px;font-weight:700;color:#16233d;">{{ p.name }}</h3>
+                <p style="margin:0;font-size:13.5px;line-height:1.5;color:#8a95a6;">{{ p.desc }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- 신뢰도 strip -->
+    <section style="background:#16233d;padding:56px 0;">
+      <div style="max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;">
+        <div><div style="font-size:32px;font-weight:800;color:#ffffff;">1994<span style="color:#e8a765;">년</span></div><div style="font-size:13.5px;color:#8fa0bd;margin-top:6px;">설립</div></div>
+        <div><div style="font-size:32px;font-weight:800;color:#ffffff;">3<span style="color:#e8a765;">개소</span></div><div style="font-size:13.5px;color:#8fa0bd;margin-top:6px;">생산 공장</div></div>
+        <div><div style="font-size:32px;font-weight:800;color:#ffffff;">200<span style="color:#e8a765;">+</span></div><div style="font-size:13.5px;color:#8fa0bd;margin-top:6px;">거래 기업</div></div>
+        <div><div style="font-size:32px;font-weight:800;color:#ffffff;">ISO 9001<span style="color:#e8a765;"></span></div><div style="font-size:13.5px;color:#8fa0bd;margin-top:6px;">품질경영 인증</div></div>
+      </div>
+    </section>
+
+    <!-- 공지사항 -->
+    <section style="max-width:1280px;margin:0 auto;padding:96px 40px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;">
+        <div>
+          <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#c97a2e;">NOTICE</span>
+          <h2 style="margin:8px 0 0;font-size:32px;font-weight:800;letter-spacing:-0.02em;color:#16233d;">공지사항</h2>
+        </div>
+        <span style="font-size:14px;font-weight:600;color:#b7bfc9;cursor:not-allowed;">게시판 준비중</span>
+      </div>
+      <div style="border-top:1px solid rgba(22,35,61,0.1);">
+        <sc-for list="{{ noticeItems }}" as="n" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:20px;padding:22px 4px;border-bottom:1px solid rgba(22,35,61,0.08);cursor:not-allowed;">
+            <span style="font-size:12px;font-weight:700;color:#c97a2e;background:rgba(201,122,46,0.08);padding:4px 10px;border-radius:6px;flex:none;">{{ n.tag }}</span>
+            <span style="font-size:15.5px;font-weight:600;color:#2b3a53;flex:1;">{{ n.title }}</span>
+            <span style="font-size:13.5px;color:#b7bfc9;flex:none;">{{ n.date }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ================= COMPANY PAGE ================= -->
+  <sc-if value="{{ isCompany }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="company-page">
+
+    <section style="position:relative;height:280px;background:#16233d;display:flex;flex-direction:column;justify-content:center;overflow:hidden;">
+      <div style="position:absolute;inset:0;opacity:0.35;">
+        <image-slot id="company-hero-photo" shape="rect" placeholder="회사소개 배경 이미지" style="width:100%;height:100%;"></image-slot>
+      </div>
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(16,25,45,0.95) 0%, rgba(16,25,45,0.6) 100%);"></div>
+      <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 40px;width:100%;">
+        <div style="font-size:13.5px;color:#8fa0bd;margin-bottom:14px;">
+          <span onClick="{{ goHome }}" style="cursor:pointer;">홈</span> &nbsp;›&nbsp; <span style="color:#e8a765;">회사소개</span>
+        </div>
+        <h1 style="margin:0;font-size:40px;font-weight:800;color:#ffffff;letter-spacing:-0.02em;">회사소개</h1>
+        <p style="margin:10px 0 0;font-size:15.5px;color:#c9d2df;">신뢰를 기반으로 성장해온 우림의 역사와 사람들을 소개합니다</p>
+      </div>
+    </section>
+
+    <!-- 인사말 -->
+    <section style="max-width:1280px;margin:0 auto;padding:96px 40px;display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:start;">
+      <image-slot id="ceo-photo" shape="rounded" radius="16" placeholder="대표이사 사진" style="width:100%;height:440px;"></image-slot>
+      <div>
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#c97a2e;">GREETING</span>
+        <h2 style="margin:10px 0 26px;font-size:30px;font-weight:800;color:#16233d;letter-spacing:-0.02em;">인사말</h2>
+        <p style="margin:0 0 18px;font-size:17px;line-height:1.9;color:#3f4b5e;">안녕하십니까, 우림 홈페이지를 방문해 주셔서 감사합니다.<br>당사는 창립 이래 최고 품질의 PVC 제품을 생산하기 위해 끊임없이 노력해 왔으며, 고객과의 신뢰를 최우선 가치로 삼아 성장해 왔습니다.</p>
+        <p style="margin:0 0 18px;font-size:17px;line-height:1.9;color:#3f4b5e;">앞으로도 지속적인 설비 투자와 기술 혁신을 통해 더욱 안정적인 품질과 서비스를 제공하는 기업이 되겠습니다. 변함없는 관심과 성원 부탁드립니다.</p>
+        <div style="margin-top:32px;">
+          <div style="font-size:15px;color:#8a95a6;">대표이사</div>
+          <div style="font-size:20px;font-weight:800;color:#16233d;margin-top:4px;">홍 길 동</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 연혁 -->
+    <section style="background:#ffffff;padding:96px 0;border-top:1px solid rgba(22,35,61,0.06);border-bottom:1px solid rgba(22,35,61,0.06);">
+      <div style="max-width:1280px;margin:0 auto;padding:0 40px;">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#c97a2e;">HISTORY</span>
+        <h2 style="margin:10px 0 48px;font-size:30px;font-weight:800;color:#16233d;letter-spacing:-0.02em;">연혁</h2>
+        <div style="display:flex;flex-direction:column;">
+          <sc-for list="{{ historyItems }}" as="h" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:120px 24px 1fr;gap:0;padding:22px 0;border-bottom:1px solid rgba(22,35,61,0.08);">
+              <div style="font-size:22px;font-weight:800;color:#16233d;">{{ h.year }}</div>
+              <div style="display:flex;justify-content:center;"><div style="width:10px;height:10px;border-radius:50%;background:#c97a2e;margin-top:6px;"></div></div>
+              <div style="font-size:15.5px;line-height:1.7;color:#5a6577;">{{ h.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- 조직도 -->
+    <section style="max-width:1280px;margin:0 auto;padding:96px 40px;">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#c97a2e;">ORGANIZATION</span>
+      <h2 style="margin:10px 0 48px;font-size:30px;font-weight:800;color:#16233d;letter-spacing:-0.02em;">조직도</h2>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+        <div style="background:#16233d;color:#fff;font-weight:700;font-size:16px;padding:16px 32px;border-radius:10px;">대표이사</div>
+        <div style="width:2px;height:32px;background:rgba(22,35,61,0.2);"></div>
+        <div style="width:70%;height:2px;background:rgba(22,35,61,0.2);"></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;width:100%;margin-top:0;">
+          <sc-for list="{{ orgDepartments }}" as="d" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0;">
+              <div style="width:2px;height:24px;background:rgba(22,35,61,0.2);"></div>
+              <div style="background:#f4f2ee;border:1px solid rgba(22,35,61,0.12);font-weight:700;font-size:14.5px;color:#16233d;padding:14px 20px;border-radius:9px;text-align:center;width:100%;">{{ d.name }}</div>
+              <div style="font-size:12.5px;color:#8a95a6;margin-top:8px;text-align:center;">{{ d.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- 사업영역 -->
+    <section style="background:#ffffff;padding:96px 0;border-top:1px solid rgba(22,35,61,0.06);border-bottom:1px solid rgba(22,35,61,0.06);">
+      <div style="max-width:1280px;margin:0 auto;padding:0 40px;">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#c97a2e;">BUSINESS</span>
+        <h2 style="margin:10px 0 48px;font-size:30px;font-weight:800;color:#16233d;letter-spacing:-0.02em;">사업영역</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+          <sc-for list="{{ businessAreas }}" as="b" hint-placeholder-count="3">
+            <div style="border:1px solid rgba(22,35,61,0.08);border-radius:14px;padding:32px;">
+              <div style="width:52px;height:52px;border-radius:12px;background:rgba(201,122,46,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                <div style="width:22px;height:22px;border-radius:5px;background:#c97a2e;"></div>
+              </div>
+              <h3 style="margin:0 0 10px;font-size:18px;font-weight:800;color:#16233d;">{{ b.name }}</h3>
+              <p style="margin:0;font-size:14.5px;line-height:1.7;color:#8a95a6;">{{ b.desc }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- 생산시설/설비 -->
+    <section style="max-width:1280px;margin:0 auto;padding:96px 40px;">
+      <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#c97a2e;">FACILITY</span>
+      <h2 style="margin:10px 0 48px;font-size:30px;font-weight:800;color:#16233d;letter-spacing:-0.02em;">생산시설 &amp; 설비</h2>
+      <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:440px;">
+        <image-slot id="facility-1" shape="rounded" radius="14" placeholder="공장 전경" style="width:100%;height:100%;grid-row:1 / 3;"></image-slot>
+        <image-slot id="facility-2" shape="rounded" radius="14" placeholder="생산 설비" style="width:100%;height:100%;"></image-slot>
+        <image-slot id="facility-3" shape="rounded" radius="14" placeholder="생산 라인" style="width:100%;height:100%;"></image-slot>
+        <image-slot id="facility-4" shape="rounded" radius="14" placeholder="품질 검사" style="width:100%;height:100%;"></image-slot>
+        <image-slot id="facility-5" shape="rounded" radius="14" placeholder="창고/물류" style="width:100%;height:100%;"></image-slot>
+      </div>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section style="background:#ffffff;padding:96px 0 110px;border-top:1px solid rgba(22,35,61,0.06);">
+      <div style="max-width:1280px;margin:0 auto;padding:0 40px;">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;color:#c97a2e;">LOCATION</span>
+        <h2 style="margin:10px 0 40px;font-size:30px;font-weight:800;color:#16233d;letter-spacing:-0.02em;">오시는 길</h2>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:32px;">
+          <image-slot id="location-map" shape="rounded" radius="14" placeholder="지도 이미지" style="width:100%;height:340px;"></image-slot>
+          <div style="display:flex;flex-direction:column;gap:22px;justify-content:center;">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#8a95a6;margin-bottom:6px;">주소</div>
+              <div style="font-size:16.5px;font-weight:600;color:#16233d;">경기도 OO시 OO구 OO로 123 우림빌딩</div>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#8a95a6;margin-bottom:6px;">대표전화</div>
+              <div style="font-size:16.5px;font-weight:600;color:#16233d;">02-000-0000</div>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#8a95a6;margin-bottom:6px;">이메일</div>
+              <div style="font-size:16.5px;font-weight:600;color:#16233d;">info@woorim.co.kr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ================= FOOTER ================= -->
+  <footer style="background:#0e1626;padding:64px 0 32px;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="width:36px;height:36px;border-radius:8px;background:#ffffff;display:flex;align-items:center;justify-content:center;">
+            <span style="color:#16233d;font-weight:800;font-size:15px;">W</span>
+          </div>
+          <span style="font-size:17px;font-weight:800;color:#ffffff;">WOORIM</span>
+        </div>
+        <p style="margin:0;font-size:13.5px;line-height:1.8;color:#7f8ba0;">경기도 OO시 OO구 OO로 123 우림빌딩<br>대표전화 02-000-0000 · info@woorim.co.kr<br>사업자등록번호 000-00-00000</p>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#ffffff;margin-bottom:16px;">바로가기</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span onClick="{{ goHome }}" style="font-size:13.5px;color:#7f8ba0;cursor:pointer;">메인</span>
+          <span onClick="{{ goCompany }}" style="font-size:13.5px;color:#7f8ba0;cursor:pointer;">회사소개</span>
+          <span style="font-size:13.5px;color:#4a5468;cursor:not-allowed;">제품소개</span>
+          <span style="font-size:13.5px;color:#4a5468;cursor:not-allowed;">견적게시판</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#ffffff;margin-bottom:16px;">고객지원</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:13.5px;color:#4a5468;cursor:not-allowed;">자유게시판</span>
+          <span style="font-size:13.5px;color:#4a5468;cursor:not-allowed;">회원가입</span>
+          <span style="font-size:13.5px;color:#4a5468;cursor:not-allowed;">로그인</span>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1280px;margin:40px auto 0;padding:24px 40px 0;border-top:1px solid rgba(255,255,255,0.08);font-size:12.5px;color:#5a6577;">
+      © 2026 WOORIM Co., Ltd. All rights reserved.
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { page: 'home' };
+
+  navItemsBase = [
+    { label: '메인', page: 'home' },
+    { label: '회사소개', page: 'company' },
+    { label: '제품소개', page: null },
+    { label: '견적게시판', page: null },
+    { label: '자유게시판', page: null },
+  ];
+
+  productHighlights = [
+    { slotId: 'prod-1', tag: 'PIPE', name: '경질 PVC 파이프', desc: '내구성과 내화학성이 뛰어난 산업용 배관재' },
+    { slotId: 'prod-2', tag: 'SHEET', name: 'PVC 시트/판재', desc: '가공성이 우수한 산업·건축용 시트' },
+    { slotId: 'prod-3', tag: 'PROFILE', name: 'PVC 이형압출재', desc: '용도별 맞춤 설계가 가능한 압출 성형품' },
+    { slotId: 'prod-4', tag: 'COMPOUND', name: 'PVC 컴파운드', desc: '용도에 최적화된 배합 원료' },
+  ];
+
+  noticeItems = [
+    { tag: '공지', title: '2026년 하계 휴무 안내', date: '2026.07.02' },
+    { tag: '인증', title: 'ISO 9001 품질경영시스템 갱신 인증 완료', date: '2026.05.18' },
+    { tag: '공지', title: '신규 생산라인 증설 안내', date: '2026.04.11' },
+    { tag: '채용', title: '2026년 상반기 생산직/영업직 채용 공고', date: '2026.03.02' },
+  ];
+
+  historyItems = [
+    { year: '2026', desc: '3공장 신설 및 생산능력 확대' },
+    { year: '2019', desc: 'ISO 9001 품질경영시스템 인증 획득' },
+    { year: '2011', desc: '2공장 준공 및 이형압출 라인 도입' },
+    { year: '2003', desc: '수출 거래처 확대, 연 매출 100억원 달성' },
+    { year: '1994', desc: '우림 설립, PVC 파이프 생산 개시' },
+  ];
+
+  orgDepartments = [
+    { name: '영업팀', desc: '영업/견적/거래처 관리' },
+    { name: '생산팀', desc: '제조/생산 공정 운영' },
+    { name: '품질관리팀', desc: '품질 검사 및 인증 관리' },
+    { name: '경영관리팀', desc: '총무/인사/회계' },
+  ];
+
+  businessAreas = [
+    { name: 'PVC 파이프 제조', desc: '산업용·건축용 배관재 생산 및 공급' },
+    { name: '이형압출 가공', desc: '고객 맞춤형 압출 성형 제품 제작' },
+    { name: '수출입 거래', desc: '해외 파트너사 대상 수출 사업 운영' },
+  ];
+
+  renderVals() {
+    const page = this.state.page;
+    const goHome = () => this.setState({ page: 'home' });
+    const goCompany = () => this.setState({ page: 'company' });
+
+    const navItems = this.navItemsBase.map(n => ({
+      label: n.label,
+      onClick: n.page ? () => this.setState({ page: n.page }) : () => {},
+      underline: n.page === page ? '#c97a2e' : 'transparent',
+    })).map(n => ({ ...n }));
+
+    return {
+      isHome: page === 'home',
+      isCompany: page === 'company',
+      navItems,
+      goHome,
+      goCompany,
+      productHighlights: this.productHighlights,
+      noticeItems: this.noticeItems,
+      historyItems: this.historyItems,
+      orgDepartments: this.orgDepartments,
+      businessAreas: this.businessAreas,
+    };
+  }
+}
+</script>
+</body>
+</html>
